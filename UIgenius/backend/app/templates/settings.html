@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Settings - UIgenius</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 2rem;
+      background: #f9f9f9;
+    }
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .back-link {
+      display: block;
+      margin-top: 20px;
+      text-align: center;
+      color: #007bff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 API Settings</h1>
+    <p style="margin-bottom: 20px; color: #666; font-size: 0.9rem;">
+      <strong>Note:</strong> Gemini API key is configured via environment variables. 
+      This settings page is only needed for OpenRouter API keys.
+    </p>
+    <label for="api_key">Enter your OpenRouter API key (optional):</label>
+    <input type="password" id="api_key" placeholder="sk-..." />
+    <button id="saveBtn">Save OpenRouter API Key</button>
+    <p id="status-msg" style="margin-top:12px; font-size:0.9rem; min-height:1.2em;"></p>
+    <a href="/" class="back-link">← Back to UIgenius</a>
+  </div>
+
+  <script>
+    const apiKeyInput = document.getElementById("api_key");
+    const saveBtn = document.getElementById("saveBtn");
+    const statusMsg = document.getElementById("status-msg");
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedKey = localStorage.getItem("savedAPIKey");
+      if (savedKey) apiKeyInput.value = savedKey;
+    });
+
+    saveBtn.addEventListener("click", () => {
+      const key = apiKeyInput.value.trim();
+      if (!key) {
+        statusMsg.style.color = "#c0392b";
+        statusMsg.textContent = "Please enter a valid API key.";
+        return;
+      }
+      localStorage.setItem("savedAPIKey", key);
+      statusMsg.style.color = "#27ae60";
+      statusMsg.textContent = "API key saved successfully.";
+    });
+  </script>
+</body>
+</html>

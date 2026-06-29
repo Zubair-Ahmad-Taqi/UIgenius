@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Generated Preview</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: sans-serif;
+    }
+
+    #page-list {
+      background: #f0f0f0;
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .page-btn {
+      cursor: pointer;
+      padding: 6px 12px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .page-btn:hover {
+      background: #e0e0e0;
+    }
+
+    .page-btn.active {
+      background: #007bff;
+      color: white;
+      border-color: #007bff;
+    }
+
+    iframe {
+      flex: 1;
+      border: none;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="page-list"></div>
+  <iframe id="preview-frame"></iframe>
+
+  <script>
+    const pageDataRaw = localStorage.getItem("multiPageHTML");
+    const pageList = document.getElementById("page-list");
+    const iframe = document.getElementById("preview-frame");
+
+    let pageData = {};
+    try {
+      pageData = JSON.parse(pageDataRaw || "{}");
+    } catch (e) {
+      console.error("Failed to parse preview data:", e);
+    }
+
+    function loadPage(html, btn) {
+      const doc = iframe.contentWindow.document;
+      doc.open();
+      doc.write(html || "<h1>No preview available</h1><p>Try generating a new website first.</p>");
+      doc.close();
+      document.querySelectorAll(".page-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    const filenames = Object.keys(pageData);
+
+    if (filenames.length === 0) {
+      loadPage("<h1>No pages found</h1><p>Try generating a new website and clicking preview again.</p>");
+    } else {
+      filenames.forEach((name, idx) => {
+        const btn = document.createElement("button");
+        btn.textContent = name;
+        btn.className = "page-btn";
+        btn.onclick = () => loadPage(pageData[name], btn);
+        pageList.appendChild(btn);
+        if (idx === 0) loadPage(pageData[name], btn);
+      });
+    }
+  </script>
+
+</body>
+</html>

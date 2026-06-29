@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>UIgenius</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="container">
+
+    <div class="left-pane full-width">
+      <div class="header">
+        <h1>🤖 UIgenius</h1>
+        <button id="settingsBtn" class="settings-button">⚙️ Settings</button>
+      </div>
+
+      <!-- Config Bar -->
+      <label>Model:
+        <select id="model">
+          <option value="gemini-2.5-flash" selected>Gemini 2.5 Flash</option>
+          <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+          <option value="meta-llama/llama-3.2-11b-vision-instruct:free">LLaMA 3.2 (OpenRouter)</option>
+          <option value="deepseek/deepseek-chat-v3-0324:free">Deepseek (OpenRouter)</option>
+          <option value="z-ai/glm-4.5-air:free">GLM 4.5 (OpenRouter)</option>
+        </select>
+      </label>
+      <label>Provider:
+        <select id="provider">
+          <option value="gemini" selected>Gemini</option>
+          <option value="openrouter">OpenRouter</option>
+        </select>
+      </label>
+      <label>Temp:
+        <input type="number" id="temperature" value="0.7" step="0.1" min="0" max="1" />
+      </label>
+
+      <!-- Chat Scrollable Area -->
+      <div id="chat-window" class="chat-window">
+        <!-- Messages go here -->
+      </div>
+    </div>
+
+    <!-- Fixed Bottom Input + Preview -->
+    <div class="bottom-controls">
+      <div class="input-area">
+        <textarea id="prompt" placeholder="Describe the UI you want..." rows="2"></textarea>
+        <button id="send">Generate UI</button>
+      </div>
+      <div class="preview-button-wrapper">
+        <button id="previewBtn" disabled>💻 Open Preview</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Redirect to settings page on button click
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("settingsBtn").addEventListener("click", () => {
+        window.location.href = "/settings";
+      });
+    });
+  </script>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
